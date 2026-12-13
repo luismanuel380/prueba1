@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Emblema Parroquia Sto. Tomás Apóstol y S. Felipe Neri">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6b1d24"/>
+      <stop offset="100%" stop-color="#431015"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f3d48b"/>
+      <stop offset="100%" stop-color="#c69338"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="4"/>
+  <circle cx="60" cy="60" r="49" fill="none" stroke="#e8c77b" stroke-width="1" stroke-dasharray="3 2" opacity="0.75"/>
+  <!-- Cross -->
+  <rect x="56" y="22" width="8" height="76" rx="2" fill="url(#goldGrad)"/>
+  <rect x="33" y="45" width="54" height="8" rx="2" fill="url(#goldGrad)"/>
+  <!-- Open Book & Lily / Oratory motif -->
+  <path d="M35 76 Q47 71 60 77 Q73 71 85 76 L85 88 Q73 83 60 89 Q47 83 35 88 Z" fill="#fbf7ef" stroke="#c69338" stroke-width="1.5"/>
+  <line x1="60" y1="77" x2="60" y2="89" stroke="#6b1d24" stroke-width="1.5"/>
+  <circle cx="60" cy="49" r="5" fill="#6b1d24" stroke="#f3d48b" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parroquia de Sto. Tomás Apóstol y S. Felipe Neri · Valencia</title>
+  <link rel="icon" href="img/escudo-parroquia.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Barra superior de contacto y accesos -->
+  <div class="barra-superior" id="inicio-arriba">
+    <div class="contenedor barra-superior-inner">
+      <div class="barra-superior-info">
+        <span>📍 Plaza de San Vicente Ferrer, s/n · 46003 Valencia</span>
+        <span>📞 +34 963 918 755</span>
+        <span>✉️ despacho@tomasapostol.es</span>
+      </div>
+      <div class="barra-superior-enlaces">
+        <button type="button" onclick="PortalParroquia.mostrarSeccion('horarios')">Horarios y Trámites</button>
+        <button type="button" onclick="PortalParroquia.mostrarSeccion('donativos')">Donativos</button>
+        <button type="button" onclick="PortalParroquia.mostrarSeccion('contacto')">Contacto</button>
+        <button type="button" onclick="PortalParroquia.mostrarSeccion('aviso-legal')">Aviso Legal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabecera e Imagen Principal -->
+  <header class="cabecera-principal">
+    <div class="contenedor">
+      <div class="cabecera-identidad">
+        <div class="identidad-marca">
+          <img src="img/escudo-parroquia.svg" alt="Emblema Parroquia Sto. Tomás Apóstol y San Felipe Neri" class="escudo-logo">
+          <div class="identidad-textos">
+            <span class="archidiocesis">Archidiócesis de Valencia · Portal Parroquial</span>
+            <h1>Parroquia de Sto. Tomás Apóstol y S. Felipe Neri</h1>
+            <p class="subtitulo-parroquia" id="texto-subtitulo-parroquia">
+              Valencia — Vida parroquial, pastoral, liturgia, formación, historia y agenda
+            </p>
+          </div>
+        </div>
+        <div class="cabecera-accesos-rapidos">
+          <button type="button" class="btn-acceso destacado" onclick="PortalParroquia.mostrarSeccion('horarios')">
+            ⛪ Horarios de Misas
+          </button>
+          <button type="button" class="btn-acceso" onclick="PortalParroquia.mostrarSeccion('contacto')">
+            📍 Cómo llegar
+          </button>
+        </div>
+      </div>
+
+      <!-- Imagen principal de la Parroquia en Plaza de San Vicente Ferrer -->
+      <figure class="hero-parroquia" style="margin-top:0;">
+        <img
+          src="img/cabecera-parroquia.jpg"
+          alt="Fachada barroca y campanario de la Parroquia de Sto. Tomás Apóstol y San Felipe Neri en la Plaza de San Vicente Ferrer, Valencia"
+          class="hero-photo"
+        >
+        <figcaption class="hero-pie-foto">
+          <div>
+            <h2>Templo Parroquial de Santo Tomás Apóstol y San Felipe Neri</h2>
+            <p>Plaza de San Vicente Ferrer (Valencia) · Sede de la Beata Luisa M.ª Frías Cañizares y Pastoral de Sordos</p>
+          </div>
+          <div class="hero-badge-misas">
+            Misas Domingos: 10:00 · 11:00 · 12:00 · 18:00 (L. Signos) · 19:30 h
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- Menú principal de navegación con desplegables -->
+  <nav class="nav-principal" aria-label="Menú principal parroquial">
+    <div class="contenedor">
+      <button type="button" class="nav-toggle-movil" id="btn-toggle-menu-movil">☰ MENÚ PARROQUIAL</button>
+      <ul class="menu-lista" id="menu-principal-lista">
+        <li class="menu-item activo" data-nav="inicio">
+          <button type="button" onclick="PortalParroquia.mostrarSeccion('inicio', 'todos')">Inicio</button>
+        </li>
+        <li class="menu-item" data-nav="pastoral">
+          <button type="button" onclick="PortalParroquia.mostrarSeccion('pastoral')">Pastoral ▾</button>
+          <ul class="submenu">
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('pastoral')">Bautismo</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('pastoral')">Catequesis Niños y Jóvenes · Comunión</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('pastoral')">Confirmación y Post-Confirmación (P-C)</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('pastoral')">Pastoral Juvenil y Campamento «Tomasín»</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('pastoral')">Peregrinaciones: JMJ Corea 2027 · Madrid · Loyola</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('pastoral')">Novios y Pastoral Matrimonial y Familiar</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('pastoral')">Sordos «Ntra. Sra. del Silencio»</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('pastoral')">Ancianos, Enfermos y Cáritas Parroquial</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('pastoral')">Cultura Popular, Coro, Fútbol y Liga Pádel</button></li>
+          </ul>
+        </li>
+        <li class="menu-item" data-nav="liturgia">
+          <button type="button" onclick="PortalParroquia.mostrarSeccion('liturgia')">Homilías-Liturgia ▾</button>
+          <ul class="submenu">
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('liturgia')">Recientes · Ciclo B-impar (26–27)</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('liturgia')">Ciclo A – par (25–26)</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('liturgia')">Ciclo C – impar (24–25)</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('liturgia')">Ciclo B – par (23–24)</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('liturgia')">Ciclos anteriores (2018–2023) y Vídeos</button></li>
+          </ul>
+        </li>
+        <li class="menu-item" data-nav="camino">
+          <button type="button" onclick="PortalParroquia.mostrarSeccion('camino')">Camino Neocatecumenal</button>
+        </li>
+        <li class="menu-item" data-nav="horarios">
+          <button type="button" onclick="PortalParroquia.mostrarSeccion('horarios')">Horarios y Trámites</button>
+        </li>
+        <li class="menu-item" data-nav="historia">
+          <button type="button" onclick="PortalParroquia.mostrarSeccion('historia')">Historia-Patrimonio ▾</button>
+          <ul class="submenu">
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('historia')">Historia de la Parroquia</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('historia')">Beata Luisa M.ª Frías Cañizares</button></li>
+            <li><button type="button" onclick="PortalParroquia.mostrarSeccion('historia')">Patrimonio Artístico</button></li>
+          </ul>
+        </li>
+        <li class="menu-item" data-nav="agenda">
+          <button type="button" onclick="PortalParroquia.mostrarSeccion('agenda')">Agenda</button>
+        </li>
+        <li class="menu-item" data-nav="donativos">
+          <button type="button" onclick="PortalParroquia.mostrarSeccion('donativos')">Donativos</button>
+        </li>
+        <li class="menu-item" data-nav="contacto">
+          <button type="button" onclick="PortalParroquia.mostrarSeccion('contacto')">Contacto</button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Cuerpo principal: Columna de contenidos + Barra lateral -->
+  <main class="contenedor layout-principal" id="zona-contenido-principal">
+
+    <!-- COLUMNA IZQUIERDA: Vistas dinámicas -->
+    <div class="columna-contenido">
+
+      <!-- 1. INICIO / PORTADA DE AVISOS -->
+      <section class="vista-seccion" data-seccion="inicio" style="display:block;">
+        <h2 class="seccion-titulo" id="titulo-avisos-portada">Avisos y Actualidad Parroquial</h2>
+        <p class="seccion-intro">
+          Tablón cronológico de convocatorias, celebraciones litúrgicas, catequesis y encuentros de la Parroquia de Sto. Tomás Apóstol y San Felipe Neri.
+        </p>
+
+        <div class="barra-filtros" role="group" aria-label="Filtrar avisos por categoría">
+          <button type="button" class="chip-filtro activo" data-cat="todos" onclick="PortalParroquia.filtrarCategoria('todos')">Todos los avisos</button>
+          <button type="button" class="chip-filtro" data-cat="matrimonios" onclick="PortalParroquia.filtrarCategoria('matrimonios')">Matrimonios y Novios</button>
+          <button type="button" class="chip-filtro" data-cat="liturgia" onclick="PortalParroquia.filtrarCategoria('liturgia')">Liturgia y Adviento</button>
+          <button type="button" class="chip-filtro" data-cat="catequesis" onclick="PortalParroquia.filtrarCategoria('catequesis')">Catequesis y Jóvenes</button>
+          <button type="button" class="chip-filtro" data-cat="comunidades" onclick="PortalParroquia.filtrarCategoria('comunidades')">Comunidades</button>
+        </div>
+
+        <div class="lista-avisos" id="lista-avisos-contenedor"></div>
+
+        <div class="paginacion">
+          <span id="info-paginacion" style="font-size:13px;color:#5a554e;"></span>
+          <div class="paginacion-botones" id="botones-paginacion"></div>
+        </div>
+      </section>
+
+      <!-- 2. PASTORAL -->
+      <section class="vista-seccion" data-seccion="pastoral" style="display:none;">
+        <h2 class="seccion-titulo">Pastoral, Catequesis y Vida Comunitaria</h2>
+        <p class="seccion-intro">
+          Grupos, itinerarios de iniciación cristiana, peregrinaciones, pastoral familiar, atención a sordos, acción caritativa y actividades culturales y deportivas.
+        </p>
+
+        <div class="caja-destacada">
+          <h4>Próximas Peregrinaciones y Encuentros</h4>
+          <p style="margin:0;">
+            <strong>JMJ Corea 2027 (Seúl):</strong> Preparación de la Jornada Mundial de la Juventud en Corea del Sur (agosto 2027).<br>
+            <strong>Encuentro con el Papa León en Madrid (junio)</strong> y peregrinación <strong>Javier – Loyola 2026</strong>.
+          </p>
+        </div>
+
+        <div class="grid-tarjetas" id="grid-pastoral-contenedor"></div>
+      </section>
+
+      <!-- 3. HOMILÍAS Y LITURGIA -->
+      <section class="vista-seccion" data-seccion="liturgia" style="display:none;">
+        <h2 class="seccion-titulo">Homilías y Liturgia por Ciclos</h2>
+        <p class="seccion-intro">
+          Archivo organizado de homilías, celebraciones y subsidios litúrgicos correspondientes a los ciclos A, B y C del Año Litúrgico.
+        </p>
+
+        <table class="tabla-parroquia">
+          <thead>
+            <tr>
+              <th>Ciclo Litúrgico</th>
+              <th>Tiempos y celebraciones disponibles</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-ciclos-body"></tbody>
+        </table>
+      </section>
+
+      <!-- 4. CAMINO NEOCATECUMENAL -->
+      <section class="vista-seccion" data-seccion="camino" style="display:none;">
+        <h2 class="seccion-titulo">Camino Neocatecumenal</h2>
+        <p class="seccion-intro">
+          Seguimiento de las comunidades neocatecumenales de la parroquia, pasos (PASOS-CNC), anuncios de Adviento y Cuaresma y celebraciones.
+        </p>
+
+        <div class="card-bloque" style="margin-bottom:14px;">
+          <h3>Anuncios de Adviento 2026 y Comunidades</h3>
+          <p>
+            Convocatorias parroquiales y anuncios de tiempo litúrgico para las comunidades de la Parroquia de Sto. Tomás Apóstol y San Felipe Neri, Comunidades 1 y 2 del Buen Consejo, San Martín y Ntra. Sra. del Lluch (Alzira).
+          </p>
+          <ul>
+            <li><strong>Vigilia de la Inmaculada (7 de diciembre):</strong> Celebración parroquial en el templo a las 19:30 h y celebraciones propias de las comunidades.</li>
+            <li><strong>Laudes de Adviento y Cuaresma:</strong> De lunes a viernes (excepto festivos), de 6:30 a 7:30 h en el templo.</li>
+            <li><strong>Histórico de etapas:</strong> Archivo de pasos (PASOS-CNC) y cursos anteriores (Curso 18–19 y siguientes).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. HORARIOS Y TRÁMITES -->
+      <section class="vista-seccion" data-seccion="horarios" style="display:none;">
+        <h2 class="seccion-titulo">Horarios Parroquiales, Culto y Trámites</h2>
+        <p class="seccion-intro">
+          Horarios habituales y de verano (del 1 de julio al 31 de agosto) de apertura del templo, Santa Misa, confesiones, despacho parroquial y atención social.
+        </p>
+
+        <table class="tabla-parroquia">
+          <thead>
+            <tr>
+              <th>Actividad / Celebración</th>
+              <th>Horario Habitual (Curso)</th>
+              <th>Horario de Verano (Jul – Ago)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Apertura del Templo</strong></td>
+              <td>
+                Lunes a viernes: 8:30 – 13:00 h y 18:30 – 20:30 h.<br>
+                Sábados: 8:30 – 11:00 h y 18:30 – 21:30 h.<br>
+                Domingos y festivos: 9:30 – 13:00 h y 18:30 – 20:30 h.
+              </td>
+              <td>
+                Lunes a viernes: 8:30 – 12:00 h y 18:30 – 20:30 h.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Santa Misa</strong></td>
+              <td>
+                Lunes a viernes: 9:00 · 10:30 · 19:30 h.<br>
+                Sábados: 9:00 · 10:30 · 19:30 h.<br>
+                Domingos y festivos: 10:00 · 11:00 · 12:00 · <strong>18:00 (en lengua de signos)</strong> · 19:30 h.
+              </td>
+              <td>
+                Diarias (L–S): 9:00 h (solo julio) y 19:30 h.<br>
+                Domingos y festivos: 10:00 y 11:00 h.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Oficina / Despacho Parroquial</strong></td>
+              <td>
+                Mañanas: Lunes a viernes de 11:00 a 12:30 h.<br>
+                Tardes: Lunes y martes de 19:00 a 20:30 h.
+              </td>
+              <td>
+                Lunes a viernes de 11:00 a 12:00 h.<br>
+                Lunes y martes de 19:00 a 20:30 h (en agosto, solo antes de misa de 19:30 h).
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Confesiones</strong></td>
+              <td>
+                Lunes a viernes: de 9:00 a 11:00 h.<br>
+                Sábados, domingos y festivos: en horario de misas.<br>
+                <em>(Si no hay sacerdote en confesionarios, acudir a sacristía).</em>
+              </td>
+              <td>
+                Antes y después de las misas.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Oración, Sacramentos y Cáritas</strong></td>
+              <td colspan="2">
+                <strong>Laudes (Adviento y Cuaresma):</strong> Lunes a viernes (no festivos) de 6:30 a 7:30 h.<br>
+                <strong>Adoración al Santísimo:</strong> Lunes a jueves a las 18:30 h.<br>
+                <strong>Vía Crucis:</strong> Viernes de Cuaresma a las 18:30 h.<br>
+                <strong>Bautizos:</strong> Domingos a las 13:00 h.<br>
+                <strong>Asistencia Social – Cáritas:</strong> Martes de 19:00 a 20:00 h (colecta 2.º domingo de mes).<br>
+                <strong>Aviso a enfermos:</strong> Tel. +34 963 918 755.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="font-family:Georgia,serif;color:#4a1116;margin-top:22px;">Solicitudes y Certificaciones Parroquiales</h3>
+        <p style="font-size:13.5px;color:#5a554e;">
+          Prepara aquí tu solicitud de partida de bautismo, matrimonio, confirmación o consulta administrativa para el despacho parroquial:
+        </p>
+
+        <form class="formulario-parroquia" id="form-tramites-parroquia">
+          <div class="campo-grupo">
+            <label for="tramite-nombre">Nombre y apellidos del solicitante</label>
+            <input type="text" id="tramite-nombre" required placeholder="Ej. María García Pérez">
+          </div>
+          <div class="campo-grupo">
+            <label for="tramite-tipo">Tipo de certificación o consulta</label>
+            <select id="tramite-tipo">
+              <option value="Partida de Bautismo">Partida de Bautismo</option>
+              <option value="Certificado de Confirmación">Certificado de Confirmación</option>
+              <option value="Expediente / Partida de Matrimonio">Expediente / Partida de Matrimonio</option>
+              <option value="Inscripción Catequesis / Bautismo">Inscripción Catequesis / Bautismo</option>
+              <option value="Consulta RGPD / Archivo Parroquial">Consulta RGPD / Archivo Parroquial</option>
+            </select>
+          </div>
+          <div class="campo-grupo">
+            <label for="tramite-detalle">Fecha aproximada del sacramento y observaciones</label>
+            <textarea id="tramite-detalle" rows="3" placeholder="Indica año aproximado, nombre de los padres o teléfono de contacto..."></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn-enviar">Preparar solicitud para Despacho</button>
+          </div>
+        </form>
+        <div class="caja-destacada" id="resultado-tramite" style="display:none;"></div>
+      </section>
+
+      <!-- 6. HISTORIA Y PATRIMONIO -->
+      <section class="vista-seccion" data-seccion="historia" style="display:none;">
+        <h2 class="seccion-titulo">Historia, Beata Luisa M.ª Frías y Patrimonio</h2>
+        <p class="seccion-intro">
+          Patrimonio histórico, espiritual y artístico de la Parroquia de Sto. Tomás Apóstol y San Felipe Neri en el centro histórico de Valencia.
+        </p>
+
+        <div class="card-bloque" style="margin-bottom:16px;">
+          <h3>Historia del Templo y de la Congregación</h3>
+          <p>
+            Situada en la emblemática Plaza de San Vicente Ferrer de Valencia, la iglesia de Santo Tomás Apóstol y San Felipe Neri constituye uno de los conjuntos barrocos más destacados de la ciudad, vinculada históricamente a la Congregación del Oratorio de San Felipe Neri y a la antigua parroquia de Santo Tomás Apóstol. Su monumental fachada barroca, su torre campanario y su cúpula de teja vidriada azul forman parte esencial del paisaje histórico de Ciutat Vella.
+          </p>
+        </div>
+
+        <div class="card-bloque" style="margin-bottom:16px;border-top-color:#6e1d24;">
+          <h3>Beata Luisa M.ª Frías Cañizares (1896–1936) · Virgen y Mártir</h3>
+          <p>
+            Nacida en Valencia el <strong>20 de junio de 1896</strong> y licenciada en Filosofía y Letras (sección Historia) por la Universitat de València, donde ejerció como profesora catedrática, la Beata Luisa M.ª Frías Cañizares fue miembro activo de Acción Católica en su parroquia de Santo Tomás Apóstol y fundadora de la rama femenina universitaria.
+          </p>
+          <p>
+            Detenida por su fe en noviembre de 1936 y martirizada en Paterna la noche del <strong>6 de diciembre de 1936</strong> proclamando vivas a Cristo Rey, sus restos mortales fueron trasladados el <strong>13 de mayo de 1958</strong> a la capilla de su parroquia de Santo Tomás Apóstol, donde recibe veneración. Fue beatificada por <strong>San Juan Pablo II</strong> y su memoria litúrgica se celebra cada <strong>6 de diciembre</strong>.
+          </p>
+        </div>
+
+        <div class="card-bloque">
+          <h3>Patrimonio Artístico y Archivo</h3>
+          <p>
+            El templo conserva valiosos retablos, capillas laterales, orfebrería litúrgica y archivo sacramental histórico de la ciudad de Valencia.
+          </p>
+        </div>
+      </section>
+
+      <!-- 7. AGENDA -->
+      <section class="vista-seccion" data-seccion="agenda" style="display:none;">
+        <h2 class="seccion-titulo">Agenda Parroquial y Calendario Litúrgico</h2>
+        <p class="seccion-intro">
+          Resumen de citas destacadas del mes de diciembre de 2026 y celebraciones ordinarias de la comunidad.
+        </p>
+        <table class="tabla-parroquia">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Convocatoria / Celebración</th>
+              <th>Lugar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>7 de diciembre</strong></td>
+              <td>19:30 h</td>
+              <td>Vigilia de la Inmaculada Concepción</td>
+              <td>Templo parroquial</td>
+            </tr>
+            <tr>
+              <td><strong>13 de diciembre</strong></td>
+              <td>Domingo</td>
+              <td>«Scrutatio» de la Palabra</td>
+              <td>«La Epifanía»</td>
+            </tr>
+            <tr>
+              <td><strong>14 de diciembre</strong></td>
+              <td>21:00 h</td>
+              <td>Encuentro de matrimonios: «Amar, perdonar, perdonarse.»</td>
+              <td>Sala de catequesis</td>
+            </tr>
+            <tr>
+              <td><strong>20 de diciembre</strong></td>
+              <td>18:30 h</td>
+              <td>Acompañamiento de novios: «ConocerME para quererTE»</td>
+              <td>Locales parroquiales</td>
+            </tr>
+            <tr>
+              <td><strong>Lunes a viernes (Adviento)</strong></td>
+              <td>6:30 – 7:30 h</td>
+              <td>Rezo comunitario de Laudes</td>
+              <td>Templo parroquial</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 8. DONATIVOS -->
+      <section class="vista-seccion" data-seccion="donativos" style="display:none;">
+        <h2 class="seccion-titulo">Donativos y Sostenimiento Parroquial</h2>
+        <p class="seccion-intro">
+          Colaboración con el sostenimiento del templo, las actividades pastorales y la acción caritativa de Cáritas Parroquial.
+        </p>
+        <div class="caja-destacada">
+          <h4>Colaboración con la Parroquia y Cáritas</h4>
+          <p>
+            Todos los <strong>segundos domingos de mes</strong> se realiza la colecta ordinaria destinada a <strong>Cáritas Parroquial</strong>. Para suscripciones periódicas, certificados fiscales de donativos o consultas administrativas, puedes dirigirte a <strong>administracion@tomasapostol.es</strong> o acudir al despacho parroquial en Plaza de San Vicente Ferrer, s/n.
+          </p>
+        </div>
+      </section>
+
+      <!-- 9. CONTACTO -->
+      <section class="vista-seccion" data-seccion="contacto" style="display:none;">
+        <h2 class="seccion-titulo">Contacto y Localización</h2>
+        <p class="seccion-intro">
+          Datos de contacto directo con el despacho parroquial, administración y párroco en Valencia.
+        </p>
+
+        <div class="grid-tarjetas">
+          <div class="card-bloque">
+            <h3>Dirección y Teléfono</h3>
+            <p>
+              <strong>Parroquia de Sto. Tomás Apóstol y S. Felipe Neri</strong><br>
+              Plaza de San Vicente Ferrer, s/n (1)<br>
+              46003 Valencia (España)<br>
+              <strong>Teléfono:</strong> +34 963 918 755
+            </p>
+          </div>
+          <div class="card-bloque">
+            <h3>Correos Parroquiales</h3>
+            <ul>
+              <li><strong>Despacho – Secretaría:</strong><br><a href="mailto:despacho@tomasapostol.es">despacho@tomasapostol.es</a></li>
+              <li><strong>Administración:</strong><br><a href="mailto:administracion@tomasapostol.es">administracion@tomasapostol.es</a></li>
+              <li><strong>Párroco:</strong><br><a href="mailto:ramonc@tomasapostol.es">ramonc@tomasapostol.es</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. AVISO LEGAL -->
+      <section class="vista-seccion" data-seccion="aviso-legal" style="display:none;">
+        <h2 class="seccion-titulo">Aviso Legal y Protección de Datos</h2>
+        <p>
+          Titularidad del portal: <strong>Parroquia de Sto. Tomás Apóstol y San Felipe Neri</strong>, con domicilio en Plaza de San Vicente Ferrer, s/n (1), 46003 Valencia (Archidiócesis de Valencia).
+        </p>
+        <p>
+          Para consultas administrativas o el ejercicio de derechos en materia de protección de datos (RGPD), puede dirigirse por escrito a la dirección postal indicada o al correo electrónico <strong>despacho@tomasapostol.es</strong>.
+        </p>
+      </section>
+
+    </div>
+
+    <!-- BARRA LATERAL DERECHA (Widgets estilo WordPress parroquial) -->
+    <aside class="barra-lateral" aria-label="Herramientas y widgets parroquiales">
+
+      <!-- Widget Buscador -->
+      <div class="widget">
+        <h3 class="widget-titulo">Buscar en la web</h3>
+        <form class="buscador-box" id="form-busqueda-lateral">
+          <input type="search" id="input-busqueda-lateral" placeholder="Buscar avisos, horarios, catequesis...">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+
+      <!-- Widget Calendario Diciembre 2026 -->
+      <div class="widget">
+        <h3 class="widget-titulo">Calendario Parroquial</h3>
+        <div id="calendario-widget-contenedor"></div>
+      </div>
+
+      <!-- Widget Canal Vídeo y Enlaces -->
+      <div class="widget">
+        <h3 class="widget-titulo">Canal Vídeo y Recursos</h3>
+        <ul class="lista-widget">
+          <li>🎥 <a href="https://tomasapostol.es/wp/" target="_blank" rel="noopener">Canal VÍDEO Parroquia</a></li>
+          <li>🌐 <a href="https://tomasapostol.es/wp/" target="_blank" rel="noopener">Portal original tomasapostol.es/wp</a></li>
+          <li>✝️ <a href="https://www.archivalencia.org/" target="_blank" rel="noopener">Archidiócesis de Valencia</a></li>
+          <li>🤟 <a href="#pastoral-sordos" onclick="PortalParroquia.mostrarSeccion('pastoral')">Pastoral de Sordos (Misa Dom. 18:00 h)</a></li>
+        </ul>
+      </div>
+
+      <!-- Widget Traductor -->
+      <div class="widget">
+        <h3 class="widget-titulo">Traductor</h3>
+        <select id="selector-idioma" aria-label="Seleccionar idioma">
+          <option value="es" selected>es · Español</option>
+          <option value="ca">ca · Valencià / Català</option>
+          <option value="en">en · English</option>
+          <option value="la">la · Latin</option>
+        </select>
+      </div>
+
+      <!-- Widget Archivos mensuales -->
+      <div class="widget">
+        <h3 class="widget-titulo">Archivos</h3>
+        <select id="selector-archivo-mensual" aria-label="Elegir el mes">
+          <option value="">Elegir el mes…</option>
+        </select>
+        <div class="mensaje-estado" id="estado-archivo"></div>
+      </div>
+
+      <!-- Widget Suscripción -->
+      <div class="widget">
+        <h3 class="widget-titulo">Suscríbete por correo</h3>
+        <p style="font-size:13px;color:#5a554e;margin:0 0 8px;">
+          Recibe en tu correo electrónico los avisos y novedades que se publican en la parroquia:
+        </p>
+        <form id="form-suscripcion" style="display:grid;gap:8px;">
+          <input type="email" id="input-correo-suscripcion" required placeholder="Escribe tu correo electrónico…">
+          <button type="submit" class="btn-enviar">Suscribirse</button>
+        </form>
+        <div class="mensaje-estado" id="estado-suscripcion"></div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Modal para lectura completa de avisos -->
+  <div class="modal-overlay" id="modal-parroquia" role="dialog" aria-modal="true" onclick="if(event.target===this) PortalParroquia.cerrarModal()">
+    <div class="modal-caja">
+      <button type="button" class="modal-cerrar" onclick="PortalParroquia.cerrarModal()">✕ Cerrar</button>
+      <div id="modal-cuerpo"></div>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="pie-pagina">
+    <div class="contenedor">
+      <div class="pie-grid">
+        <div>
+          <h4>Parroquia de Sto. Tomás Apóstol y San Felipe Neri</h4>
+          <p style="margin:0;">
+            Plaza de San Vicente Ferrer, s/n (1)<br>
+            46003 Valencia · Archidiócesis de Valencia<br>
+            Tel.: +34 963 918 755
+          </p>
+        </div>
+        <div>
+          <h4>Secciones Principales</h4>
+          <p style="margin:0;line-height:1.8;">
+            <a href="#inicio-arriba" onclick="PortalParroquia.mostrarSeccion('inicio')">Inicio · Avisos</a> ·
+            <a href="#inicio-arriba" onclick="PortalParroquia.mostrarSeccion('pastoral')">Pastoral</a> ·
+            <a href="#inicio-arriba" onclick="PortalParroquia.mostrarSeccion('liturgia')">Homilías y Liturgia</a> ·
+            <a href="#inicio-arriba" onclick="PortalParroquia.mostrarSeccion('horarios')">Horarios</a> ·
+            <a href="#inicio-arriba" onclick="PortalParroquia.mostrarSeccion('historia')">Historia y Patrimonio</a>
+          </p>
+        </div>
+        <div>
+          <h4>Atención Parroquial</h4>
+          <p style="margin:0;">
+            Despacho: L–V 11:00–12:30 h · L y M 19:00–20:30 h<br>
+            Correo: despacho@tomasapostol.es
+          </p>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>Parroquia de Sto. Tomás Apóstol y San Felipe Neri · Valencia · Todos los derechos reservados.</span>
+        <span>
+          <a href="#inicio-arriba" onclick="PortalParroquia.mostrarSeccion('aviso-legal')">Privacidad y Aviso Legal</a> ·
+          <a href="#inicio-arriba">Volver arriba ↑</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts locales (funcionan directamente al abrir index.html con doble clic) -->
+  <script src="js/datos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+====================================================================
+WEB PARROQUIA DE STO. TOMÁS APÓSTOL Y SAN FELIPE NERI (VALENCIA)
+Carpeta: WEB santoto1
+====================================================================
+
+CÓMO ABRIR LA PÁGINA WEB:
+1. Haz doble clic directamente sobre el archivo:
+      index.html
+   Se abrirá en tu navegador web (Chrome, Edge, Firefox, Safari) con
+   todas las secciones, avisos, horarios, buscador, calendario e imagen
+   principal funcionando sin necesidad de instalar ningún servidor.
+
+ESTRUCTURA DE ARCHIVOS Y SUBCARPETAS:
+- index.html               -> Archivo principal de entrada (hacer doble clic aquí)
+- LEEME.txt                -> Estas instrucciones de uso
+- css/
+    └── estilos.css        -> Diseño visual, cabecera, menús desplegables y adaptación móvil
+- js/
+    ├── datos.js           -> Datos recogidos de tomasapostol.es/wp/ (avisos, horarios, ciclos, historia)
+    └── app.js             -> Lógica interactiva (filtros, buscador, calendario, formularios y vistas)
+- img/
+    ├── cabecera-parroquia.jpg -> Imagen principal de la fachada de la Parroquia en Valencia
+    └── escudo-parroquia.svg   -> Emblema parroquial
+
+NOTA IMPORTANTE:
+Mantén las subcarpetas (css, js, img) junto al archivo index.html dentro
+de la misma carpeta para que los estilos, los datos y la imagen principal
+carguen correctamente.
+====================================================================

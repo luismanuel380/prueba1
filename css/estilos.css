@@ -1,0 +1,877 @@
+/* ==========================================================================
+   Hoja de Estilos - Parroquia de Sto. Tomás Apóstol y S. Felipe Neri (Valencia)
+   Portal parroquial inspirado en https://tomasapostol.es/wp/
+   ========================================================================== */
+
+:root {
+  --color-primario: #6e1d24;       /* Granate litúrgico / fachada barroca */
+  --color-primario-oscuro: #4a1116;
+  --color-secundario: #1f3b5c;     /* Azul cúpula valenciana */
+  --color-dorado: #b88732;         /* Ocre / dorado retablo */
+  --color-dorado-claro: #f5ebd6;
+  --color-fondo: #f3efe8;          /* Piedra cálida */
+  --color-superficie: #ffffff;
+  --color-superficie-alt: #faf7f2;
+  --color-texto: #232323;
+  --color-texto-suave: #5a554e;
+  --color-borde: #dfd6c7;
+  --sombra-suave: 0 2px 10px rgba(35, 25, 15, 0.07);
+  --sombra-media: 0 8px 24px rgba(35, 25, 15, 0.12);
+  --radio: 6px;
+  --fuente-serif: Georgia, "Times New Roman", serif;
+  --fuente-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-sans);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-primario);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* ---------------- Barra superior institucional ---------------- */
+.barra-superior {
+  background: var(--color-primario-oscuro);
+  color: #f3ece1;
+  font-size: 12.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.barra-superior-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+}
+
+.barra-superior-info span {
+  margin-right: 14px;
+}
+
+.barra-superior-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.barra-superior-enlaces a,
+.barra-superior-enlaces button {
+  background: none;
+  border: none;
+  color: #f3ece1;
+  font-size: 12.5px;
+  cursor: pointer;
+  padding: 2px 4px;
+  font-family: inherit;
+}
+
+.barra-superior-enlaces a:hover,
+.barra-superior-enlaces button:hover {
+  color: #f6d58e;
+  text-decoration: underline;
+}
+
+/* ---------------- Cabecera con Imagen Principal ---------------- */
+.cabecera-principal {
+  background: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.cabecera-identidad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 0 14px;
+  flex-wrap: wrap;
+}
+
+.identidad-marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.escudo-logo {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+}
+
+.identidad-textos .archidiocesis {
+  display: inline-block;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-dorado);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.identidad-textos h1 {
+  margin: 0;
+  font-family: var(--fuente-serif);
+  font-size: 1.65rem;
+  line-height: 1.2;
+  color: var(--color-primario-oscuro);
+}
+
+.identidad-textos .subtitulo-parroquia {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  color: var(--color-texto-suave);
+}
+
+.cabecera-accesos-rapidos {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-acceso {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: var(--radio);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie-alt);
+  color: var(--color-primario-oscuro);
+  transition: all 0.15s ease;
+}
+
+.btn-acceso:hover {
+  background: var(--color-dorado-claro);
+  border-color: var(--color-dorado);
+  text-decoration: none;
+}
+
+.btn-acceso.destacado {
+  background: var(--color-primario);
+  color: #ffffff;
+  border-color: var(--color-primario);
+}
+
+.btn-acceso.destacado:hover {
+  background: var(--color-primario-oscuro);
+}
+
+/* Hero / Imagen principal de la parroquia */
+.hero-parroquia {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra-media);
+  margin-bottom: 16px;
+  border: 1px solid var(--color-borde);
+  background: #2c1e16;
+}
+
+.hero-parroquia img.hero-photo {
+  display: block;
+  width: 100%;
+  max-height: 390px;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.hero-pie-foto {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(28, 14, 16, 0.88), rgba(28, 14, 16, 0.45) 70%, transparent);
+  color: #ffffff;
+  padding: 26px 20px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.hero-pie-foto h2 {
+  margin: 0;
+  font-family: var(--fuente-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+.hero-pie-foto p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #f2e6d5;
+}
+
+.hero-badge-misas {
+  background: rgba(110, 29, 36, 0.92);
+  border: 1px solid #e6be74;
+  color: #fff8eb;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* ---------------- Menú principal de navegación ---------------- */
+.nav-principal {
+  background: var(--color-primario);
+  border-top: 3px solid var(--color-dorado);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-toggle-movil {
+  display: none;
+  width: 100%;
+  background: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.menu-item {
+  position: relative;
+}
+
+.menu-item > button,
+.menu-item > a {
+  display: block;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 12px 13px;
+  cursor: pointer;
+  text-transform: uppercase;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.15s ease;
+}
+
+.menu-item > button:hover,
+.menu-item > a:hover,
+.menu-item.activo > button {
+  background: var(--color-primario-oscuro);
+  color: #f8da95;
+  text-decoration: none;
+}
+
+/* Submenús desplegables estilo WordPress parroquial */
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 265px;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-top: 3px solid var(--color-dorado);
+  box-shadow: var(--sombra-media);
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  z-index: 200;
+}
+
+.menu-item:hover > .submenu,
+.menu-item:focus-within > .submenu {
+  display: block;
+}
+
+.submenu li button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 8px 15px;
+  font-size: 13px;
+  color: var(--color-texto);
+  cursor: pointer;
+  font-family: inherit;
+  border-bottom: 1px solid #f2ece2;
+}
+
+.submenu li:last-child button {
+  border-bottom: none;
+}
+
+.submenu li button:hover {
+  background: var(--color-dorado-claro);
+  color: var(--color-primario-oscuro);
+  font-weight: 600;
+}
+
+/* ---------------- Estructura Principal (2 Columnas) ---------------- */
+.layout-principal {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(280px, 1fr);
+  gap: 24px;
+  padding: 24px 0 36px;
+  align-items: start;
+}
+
+.columna-contenido {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 24px;
+  box-shadow: var(--sombra-suave);
+}
+
+.seccion-titulo {
+  font-family: var(--fuente-serif);
+  font-size: 1.5rem;
+  color: var(--color-primario-oscuro);
+  margin: 0 0 6px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-dorado);
+}
+
+.seccion-intro {
+  color: var(--color-texto-suave);
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+
+/* ---------------- Filtros y Tarjetas de Avisos ---------------- */
+.barra-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.chip-filtro {
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie-alt);
+  color: var(--color-texto);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chip-filtro:hover {
+  border-color: var(--color-primario);
+  color: var(--color-primario);
+}
+
+.chip-filtro.activo {
+  background: var(--color-primario);
+  color: #ffffff;
+  border-color: var(--color-primario);
+}
+
+.lista-avisos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tarjeta-aviso {
+  border: 1px solid var(--color-borde);
+  border-left: 4px solid var(--color-primario);
+  border-radius: var(--radio);
+  padding: 16px 18px;
+  background: var(--color-superficie-alt);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tarjeta-aviso:hover {
+  box-shadow: var(--sombra-suave);
+  background: #ffffff;
+}
+
+.tarjeta-aviso.destacado {
+  border-left-color: var(--color-dorado);
+  background: #fffdf8;
+}
+
+.aviso-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--color-texto-suave);
+  margin-bottom: 6px;
+}
+
+.aviso-etiqueta {
+  background: var(--color-dorado-claro);
+  color: var(--color-primario-oscuro);
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.tarjeta-aviso h3 {
+  margin: 0 0 6px;
+  font-family: var(--fuente-serif);
+  font-size: 1.15rem;
+  color: var(--color-primario-oscuro);
+}
+
+.tarjeta-aviso p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--color-texto);
+}
+
+.btn-leer-mas {
+  background: none;
+  border: 1px solid var(--color-primario);
+  color: var(--color-primario);
+  padding: 5px 11px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-leer-mas:hover {
+  background: var(--color-primario);
+  color: #ffffff;
+}
+
+/* Paginación */
+.paginacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-borde);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.paginacion-botones {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-pag {
+  padding: 6px 12px;
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie-alt);
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-pag.activo {
+  background: var(--color-primario);
+  color: #ffffff;
+  border-color: var(--color-primario);
+}
+
+/* ---------------- Rejillas de Pastoral, Ciclos, Horarios ---------------- */
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.card-bloque {
+  background: var(--color-superficie-alt);
+  border: 1px solid var(--color-borde);
+  border-top: 3px solid var(--color-secundario);
+  border-radius: var(--radio);
+  padding: 16px;
+}
+
+.card-bloque h3 {
+  margin: 0 0 8px;
+  font-family: var(--fuente-serif);
+  font-size: 1.08rem;
+  color: var(--color-secundario);
+}
+
+.card-bloque ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+
+.card-bloque li {
+  margin-bottom: 5px;
+}
+
+.tabla-parroquia {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 22px;
+  font-size: 14px;
+}
+
+.tabla-parroquia th,
+.tabla-parroquia td {
+  border: 1px solid var(--color-borde);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla-parroquia th {
+  background: var(--color-primario);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tabla-parroquia tr:nth-child(even) td {
+  background: var(--color-superficie-alt);
+}
+
+.caja-destacada {
+  background: var(--color-dorado-claro);
+  border-left: 4px solid var(--color-dorado);
+  padding: 14px 16px;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+
+.caja-destacada h4 {
+  margin: 0 0 6px;
+  color: var(--color-primario-oscuro);
+}
+
+/* Formulario trámites / contacto */
+.formulario-parroquia {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo-grupo label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-primario-oscuro);
+}
+
+.campo-grupo input,
+.campo-grupo select,
+.campo-grupo textarea {
+  padding: 9px 11px;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+.btn-enviar {
+  background: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-enviar:hover {
+  background: var(--color-primario-oscuro);
+}
+
+/* ---------------- Barra Lateral (Sidebar Widgets) ---------------- */
+.barra-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.widget {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-top: 3px solid var(--color-primario);
+  border-radius: var(--radio);
+  padding: 16px;
+  box-shadow: var(--sombra-suave);
+}
+
+.widget-titulo {
+  margin: 0 0 12px;
+  font-family: var(--fuente-serif);
+  font-size: 1.05rem;
+  color: var(--color-primario-oscuro);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-borde);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.buscador-box {
+  display: flex;
+  gap: 6px;
+}
+
+.buscador-box input,
+.widget select,
+.widget input[type="email"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  font-size: 13.5px;
+  font-family: inherit;
+}
+
+.buscador-box button {
+  background: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Calendario mensual */
+.cal-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: var(--color-primario-oscuro);
+}
+
+.cal-cabecera button {
+  background: var(--color-superficie-alt);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.tabla-calendario {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 12.5px;
+}
+
+.tabla-calendario th {
+  background: var(--color-superficie-alt);
+  color: var(--color-texto-suave);
+  padding: 5px 2px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-calendario td {
+  padding: 6px 2px;
+  border: 1px solid #f0ebe1;
+}
+
+.tabla-calendario td.tiene-evento {
+  background: var(--color-dorado-claro);
+  color: var(--color-primario-oscuro);
+  font-weight: 700;
+  cursor: pointer;
+  border-color: var(--color-dorado);
+}
+
+.tabla-calendario td.tiene-evento:hover {
+  background: var(--color-primario);
+  color: #ffffff;
+}
+
+.cal-nota {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--color-texto-suave);
+}
+
+.lista-widget {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lista-widget li {
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--color-borde);
+  font-size: 13.5px;
+}
+
+.lista-widget li:last-child {
+  border-bottom: none;
+}
+
+.mensaje-estado {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: #1e5c2e;
+  font-weight: 600;
+}
+
+/* ---------------- Modal de lectura ---------------- */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 14, 12, 0.65);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-overlay.abierto {
+  display: flex;
+}
+
+.modal-caja {
+  background: #ffffff;
+  max-width: 680px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: var(--radio);
+  border-top: 5px solid var(--color-primario);
+  padding: 24px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: var(--color-superficie-alt);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------------- Pie de página ---------------- */
+.pie-pagina {
+  background: var(--color-primario-oscuro);
+  color: #efe7da;
+  border-top: 4px solid var(--color-dorado);
+  padding: 28px 0 18px;
+  font-size: 13.5px;
+}
+
+.pie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+  margin-bottom: 20px;
+}
+
+.pie-pagina h4 {
+  color: #f6d58e;
+  font-family: var(--fuente-serif);
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.pie-pagina a {
+  color: #efe7da;
+}
+
+.pie-legal {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #d6cab8;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 900px) {
+  .layout-principal {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-toggle-movil {
+    display: block;
+  }
+  .menu-lista {
+    display: none;
+    flex-direction: column;
+  }
+  .menu-lista.abierto {
+    display: flex;
+  }
+  .submenu {
+    position: static;
+    box-shadow: none;
+    border-left: 3px solid var(--color-dorado);
+  }
+}
